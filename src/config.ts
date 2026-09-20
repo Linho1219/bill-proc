@@ -166,7 +166,8 @@ const processors: ProcessMethod[] = [
       place.includes("余庆堂") ||
       place.includes("余香食集") ||
       place.includes("食堂") ||
-      place.includes("西点"),
+      place.includes("西点") ||
+      place.includes("风味"),
     process: (rec) => {
       const shop = ((place) => {
         if (place.includes("西点4")) return "面包房";

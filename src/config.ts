@@ -113,15 +113,6 @@ const processors: ProcessMethod[] = [
     }),
   },
   {
-    // 面包房买饮料
-    match: ({ place, amount }) => place.includes("西点") && amount >= -380,
-    process: (rec) => ({
-      ...expense(rec),
-      ...snack(),
-      shop: "面包房",
-    }),
-  },
-  {
     // 肯德基
     match: ({ place }) => place.includes("肯德基"),
     process: (rec) => ({
@@ -166,11 +157,11 @@ const processors: ProcessMethod[] = [
       place.includes("余庆堂") ||
       place.includes("余香食集") ||
       place.includes("食堂") ||
-      place.includes("西点") ||
+      place.includes("面包亭") ||
       place.includes("风味"),
     process: (rec) => {
       const shop = ((place) => {
-        if (place.includes("西点4")) return "面包房";
+        if (place.includes("面包亭")) return "面包房";
         if (place.includes("西苑")) return "西苑食堂";
         if (place.includes("南苑")) return "南苑食堂";
         if (place.includes("小北苑")) return "小北苑食堂";

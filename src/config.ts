@@ -151,13 +151,18 @@ const processors: ProcessMethod[] = [
     },
   },
   {
+    match: ({ place }) => place.includes("面包亭"),
+    process: (rec) => ({
+      ...expense(rec),
+      ...(rec.amount <= 300 ? snack() : meal(rec)),
+      shop: "面包房",
+    }),
+  },
+  {
     match: ({ place }) =>
-      place.includes("余香食集") ||
-      place.includes("面包亭") ||
-      /(西|南|北|小北|学)苑/.test(place),
+      place.includes("余香食集") || /(西|南|北|小北|学)苑/.test(place),
     process: (rec) => {
       const shop = ((place) => {
-        if (place.includes("面包亭")) return "面包房";
         if (place.includes("西苑")) return "西苑食堂";
         if (place.includes("南苑")) return "南苑食堂";
         if (place.includes("小北苑")) return "小北苑食堂";

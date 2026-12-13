@@ -178,13 +178,6 @@ s-divider {
   gap: 0.8rem;
   align-items: center;
   flex-wrap: wrap;
-  padding-left: 40px;
   position: relative;
-}
-.filter > s-icon {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
 }
 </style>

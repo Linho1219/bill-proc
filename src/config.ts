@@ -43,7 +43,7 @@ function snack() {
 const processors: ProcessMethod[] = [
   {
     // 充值
-    match: ({ amount }) => amount > 0 && amount % 10000 === 0,
+    match: ({ type, amount }) => type.endsWith("转账") && amount > 0,
     process: (rec) => ({
       type: TRANSFER,
       time: rec.time,
@@ -55,14 +55,13 @@ const processors: ProcessMethod[] = [
   },
   {
     // 学校补助
-    match: ({ amount }) => amount > 0,
+    match: ({ type, amount }) => type === "补助" && amount > 0,
     process: (rec) => ({
       type: INCOME,
       time: rec.time,
       amount: rec.amount,
       account,
-      subcategory: "福利补贴",
-      remark: "补助",
+      subcategory: "补贴补助",
     }),
   },
   {
@@ -124,7 +123,7 @@ const processors: ProcessMethod[] = [
   {
     // 西苑食堂特判
     // 因为不仅有正餐，还有奶茶，水果捞和烧烤
-    match: ({ place, pos }) => place === "四平路校区西苑广场小炒部",
+    match: ({ place }) => place === "四平路校区西苑广场小炒部",
     process: (rec) => {
       let remark: string | undefined;
       const categories = ((pos) => {

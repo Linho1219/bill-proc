@@ -123,7 +123,7 @@ const processors: ProcessMethod[] = [
   {
     // 西苑食堂特判
     // 因为不仅有正餐，还有奶茶，水果捞和烧烤
-    match: ({ place }) => place === "四平路校区西苑广场小炒部",
+    match: ({ place }) => place.includes("西苑风味"),
     process: (rec) => {
       let remark: string | undefined;
       const categories = ((pos) => {
@@ -152,12 +152,9 @@ const processors: ProcessMethod[] = [
   },
   {
     match: ({ place }) =>
-      place.includes("广场") ||
-      place.includes("余庆堂") ||
       place.includes("余香食集") ||
-      place.includes("食堂") ||
       place.includes("面包亭") ||
-      place.includes("风味"),
+      /(西|南|北|小北|学)苑/.test(place),
     process: (rec) => {
       const shop = ((place) => {
         if (place.includes("面包亭")) return "面包房";

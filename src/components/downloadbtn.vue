@@ -6,6 +6,7 @@
 </template>
 
 <script setup lang="ts">
+import { formatCsvRow } from "@/csv";
 import { RecWithSelect } from "@/types";
 import { tableHeader, INCOME, EXPENSE } from "@/types";
 import { DateTime } from "luxon";
@@ -20,11 +21,11 @@ function downloadFile() {
     tableHeader +
     props.data
       .filter((r) => r.selected)
-      .map((r): string[] => {
+      .map((r) => {
         if (r.type === INCOME || r.type === EXPENSE)
           return [
             r.type,
-            r.time.toLocaleString(),
+            r.time,
             r.type === EXPENSE ? r.category : "",
             r.subcategory,
             String(r.amount / 100),
@@ -40,7 +41,7 @@ function downloadFile() {
           ];
         return [
           r.type,
-          r.time.toLocaleString(),
+          r.time,
           "",
           r.subcategory,
           String(r.amount / 100),
@@ -55,7 +56,7 @@ function downloadFile() {
           "",
         ];
       })
-      .map((r) => r.join(","))
+      .map(formatCsvRow)
       .join("\n");
   const uint8Array = new Uint8Array(gbk.encode(resultStr));
   const blob = new Blob([uint8Array], {

@@ -24,7 +24,7 @@ function downloadFile() {
         if (r.type === INCOME || r.type === EXPENSE)
           return [
             r.type,
-            r.time.toLocaleString(),
+            DateTime.fromJSDate(r.time).toFormat("yyyy-MM-dd HH:mm:ss"),
             r.type === EXPENSE ? r.category : "",
             r.subcategory,
             String(r.amount / 100),
@@ -40,7 +40,7 @@ function downloadFile() {
           ];
         return [
           r.type,
-          r.time.toLocaleString(),
+          DateTime.fromJSDate(r.time).toFormat("yyyy-MM-dd HH:mm:ss"),
           "",
           r.subcategory,
           String(r.amount / 100),

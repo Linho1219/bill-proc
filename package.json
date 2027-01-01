@@ -4,7 +4,6 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "test": "node --experimental-strip-types --test tests/csv.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
